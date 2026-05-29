@@ -1,0 +1,19 @@
+{
+  "name": "car-parking-management-system-(antigravity)",
+  "version": "1.0.0",
+  "description": "A full-stack RESTful Car Parking Management System built with microservices architecture for XWZ LTD, managing parking spaces across Kigali City, Rwanda.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail --names \"AUTH,PARK,ENTRY,REP,GATE,FRONT\" --prefix-colors \"red,green,yellow,blue,magenta,cyan\" \"npm run dev --prefix services/auth-service\" \"npm run dev --prefix services/parking-service\" \"npm run dev --prefix services/car-entry-service\" \"npm run dev --prefix services/reports-service\" \"npm run dev --prefix api-gateway\" \"npm run dev --prefix frontend\"",
+    "start": "concurrently --kill-others-on-fail --names \"AUTH,PARK,ENTRY,REP,GATE,FRONT\" --prefix-colors \"red,green,yellow,blue,magenta,cyan\" \"npm start --prefix services/auth-service\" \"npm start --prefix services/parking-service\" \"npm start --prefix services/car-entry-service\" \"npm start --prefix services/reports-service\" \"npm start --prefix api-gateway\" \"npm run dev --prefix frontend\"",
+    "build:all": "npm run build --prefix services/auth-service && npm run build --prefix services/parking-service && npm run build --prefix services/car-entry-service && npm run build --prefix services/reports-service && npm run build --prefix api-gateway && npm run build --prefix frontend",
+    "install:all": "npm install && npm install --prefix services/auth-service && npm install --prefix services/parking-service && npm install --prefix services/car-entry-service && npm install --prefix services/reports-service && npm install --prefix api-gateway && npm install --prefix frontend"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
